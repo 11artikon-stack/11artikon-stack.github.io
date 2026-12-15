@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Синий свет и циркадные ритмы</title>
+<style>
+  :root{
+    --bg:#0d1321; --bg2:#1d2d44; --card:#16213a; --accent:#4ea8de;
+    --accent2:#ffd166; --text:#e8eef7; --muted:#9fb3c8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+  header{background:linear-gradient(135deg,#0d1321 0%,#1d2d44 60%,#274b7a 100%);
+    padding:80px 20px 60px;text-align:center;}
+  header h1{font-size:2.4em;margin-bottom:14px;}
+  header h1 span{color:var(--accent);}
+  header p{color:var(--muted);max-width:720px;margin:0 auto;font-size:1.15em;}
+  nav{background:rgba(13,19,33,.95);position:sticky;top:0;z-index:10;
+    display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:12px;
+    border-bottom:1px solid #2a3b5c;}
+  nav a{color:var(--muted);text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.95em;}
+  nav a:hover{background:var(--bg2);color:var(--accent2);}
+  main{max-width:960px;margin:0 auto;padding:40px 20px;}
+  section{margin-bottom:70px;}
+  h2{font-size:1.8em;margin-bottom:22px;color:var(--accent2);}
+  h2::before{content:'💡 ';}
+  h2.no-bulb::before{content:'';}
+  .card{background:var(--card);border:1px solid #2a3b5c;border-radius:16px;
+    padding:26px 30px;margin-bottom:20px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .grid .card{margin-bottom:0;}
+  .tag{display:inline-block;background:var(--bg2);color:var(--accent);
+    padding:3px 12px;border-radius:20px;font-size:.82em;margin-bottom:12px;}
+  ul{padding-left:22px;margin:10px 0;}
+  li{margin-bottom:8px;}
+  .num{display:inline-block;background:var(--accent);color:#0d1321;font-weight:700;
+    width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;margin-right:10px;}
+  table{width:100%;border-collapse:collapse;margin:16px 0;}
+  th,td{padding:12px 14px;border:1px solid #2a3b5c;text-align:left;}
+  th{background:var(--bg2);color:var(--accent2);}
+  details{background:var(--card);border:1px solid #2a3b5c;border-radius:12px;
+    margin-bottom:14px;overflow:hidden;}
+  summary{padding:16px 20px;cursor:pointer;font-weight:600;font-size:1.05em;}
+  summary:hover{color:var(--accent);}
+  details .body{padding:0 20px 18px;}
+  kbd{background:#2a3b5c;padding:2px 8px;border-radius:6px;font-family:monospace;
+    font-size:.9em;border:1px solid #3d5a8a;}
+  .warn{border-left:4px solid var(--accent2);padding:14px 18px;background:rgba(255,209,102,.08);
+    border-radius:8px;margin:16px 0;}
+  footer{text-align:center;padding:40px 20px;color:var(--muted);
+    border-top:1px solid #2a3b5c;font-size:.9em;}
+  .toggle-wrap{text-align:center;margin:30px 0;}
+  button#nightBtn{background:var(--accent);color:#0d1321;border:none;padding:14px 28px;
+    border-radius:30px;font-size:1em;font-weight:700;cursor:pointer;}
+  button#nightBtn:hover{background:var(--accent2);}
+  body.night{filter:sepia(18%) saturate(85%) hue-rotate(-10deg) brightness(95%);}
+  @media(max-width:600px){header h1{font-size:1.7em;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Синий свет и <span>циркадные ритмы</span></h1>
+  <p>Как экраны влияют на наши внутренние часы — и что с этим делать. Научно-популярный проект о гигиене света.</p>
+</header>
+
+<nav>
+  <a href="#about">О проекте</a>
+  <a href="#rhythms">Циркадные ритмы</a>
+  <a href="#blue">Синий свет</a>
+  <a href="#mech">Механизм</a>
+  <a href="#effects">Последствия</a>
+  <a href="#research">Исследования</a>
+  <a href="#mode">Безопасный режим</a>
+  <a href="#tips">Советы</a>
+</nav>
+
+<main>
+
+<section id="about">
+  <h2>О проекте</h2>
+  <div class="card">
+    <p>Этот сайт — сопроводительный материал проекта, посвящённого влиянию синего
+    спектра экранов на циркадные ритмы человека. Здесь собраны ключевые факты,
+    объяснение механизма, результаты исследований и практическая инструкция
+    по включению безопасного режима экрана на всех основных платформах.</p>
+  </div>
+</section>
+
+<section id="rhythms">
+  <h2>Что такое циркадные ритмы</h2>
+  <div class="card">
+    <p><b>Циркадные ритмы</b> — это внутренние биологические циклы длиной около 24 часов,
+    которые регулируют сон, бодрствование, выработку гормонов, температуру тела и
+    обмен веществ. «Дирижёром» этих циклов выступает небольшой участок гипоталамуса —
+    <b>супрахиазматическое ядро</b> (SCN), содержащее около 20 000 нейронов.</p>
+    <p>Главный внешний сигнал, по которому SCN сверяет внутренние часы, — <b>свет</b>.
+    Утром яркий свет запускает выработку кортизола и подавляет мелатонин, а вечером
+    затемнение, наоборот, включает выработку <b>мелатонина</b> — гормона сна.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="tag">Утро</span><p>Яркий свет → кортизол ↑, мелатонин ↓. Организм просыпается, растёт температура тела и давление.</p></div>
+    <div class="card"><span class="tag">День</span><p>Пик когнитивной активности и физической выносливости. Мелатонин на минимуме.</p></div>
+    <div class="card"><span class="tag">Вечер</span><p>Темнота → мелатонин ↑. Организм готовится ко сну: падает температура, замедляется метаболизм.</p></div>
+  </div>
+</section>
+
+<section id="blue">
+  <h2>Что такое синий свет</h2>
+  <div class="card">
+    <p>Видимый свет — это электромагнитные волны длиной примерно от 380 до 780 нм.
+    <b>Синий (синевато-голубой) свет</b> занимает диапазон примерно <b>450–490 нм</b> —
+    это самый энергоёмкий и «бодрящий» диапазон видимого спектра.</p>
+    <table>
+      <tr><th>Диапазон</th><th>Длина волны</th><th>Восприятие</th></tr>
+      <tr><td>Фиолетовый</td><td>380–450 нм</td><td>Короткие волны</td></tr>
+      <tr><td><b>Синий</b></td><td><b>450–490 нм</b></td><td>Максимум подавления мелатонина</td></tr>
+      <tr><td>Зелёный</td><td>490–565 нм</td><td>Средние волны</td></tr>
+      <tr><td>Красный</td><td>620–780 нм</td><td>Длинные волны, минимальный эффект</td></tr>
+    </table>
+    <p>Источники синего света: солнце (основной и самый яркий), экраны смартфонов,
+    планшетов и компьютеров, LED-лампы, энергосберегающие лампы и светодиодное освещение.</p>
+    <div class="warn"><b>Важно:</b> днём синий свет не враг — он необходим для бодрости,
+    настроения и настройки внутренних часов. Проблема возникает, когда мы получаем его
+    <b>вечером и ночью</b>, когда организм ожидает темноты.</div>
+  </div>
+</section>
+
+<section id="mech">
+  <h2>Механизм воздействия</h2>
+  <div class="card">
+    <p>Путь сигнала от глаза к гормональной системе занимает всего несколько шагов:</p>
+    <p><span class="num">1</span><b>Меланопсиновые клетки сетчатки.</b> Специальные светочувствительные
+    ганглиозные клетки (ipRGC), содержащие пигмент меланопсин, наиболее чувствительны
+    именно к синему свету (около 480 нм).</p>
+    <p><span class="num">2</span><b>Сигнал в супрахиазматическое ядро.</b> От клеток ipRGC сигнал
+    по ретиногипоталамическому тракту идёт в SCN — «главные часы» организма.</p>
+    <p><span class="num">3</span><b>Шишковидное тело (эпифиз).</b> Через цепочку нервных и
+    гормональных переключений SCN управляет секрецией мелатонина эпифизом.</p>
+    <p><span class="num">4</span><b>Сдвиг фазы сна.</b> Синий свет вечером подавляет выработку
+    мелатонина и «отодвигает» внутреннее время отхода ко сну — человек не может уснуть
+    вовремя, хотя устал.</p>
+  </div>
+</section>
+
+<section id="effects">
+  <h2>Последствия нарушения</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Сон</span>
+      <p>Затруднённое засыпание, сокращение общей длительности сна, уменьшение
+      фазы глубокого (медленного) сна, дневная сонливость.</p></div>
+    <div class="card"><span class="tag">Гормоны и мозг</span>
+      <p>Смещение пика мелатонина, сбой секреции кортизола, снижение концентрации
+      и рабочей памяти на следующий день.</p></div>
+    <div class="card"><span class="tag">Долгосрочно</span>
+      <p>Повышенный риск метаболических нарушений, ослабление иммунитета,
+      возможная связь с сердечно-сосудистыми и онкологическими рисками
+      (по данным обсервационных исследований).</p></div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Ключевые исследования</h2>
+  <div class="card">
+    <ul>
+      <li><b>Chang et al., PNAS, 2015 (Гарвард)</b> — вечернее использование
+      светоизлучающих электронных устройств задерживало выработку мелатонина,
+      ухудшало засыпание и снижало качество утренней бодрости по сравнению с чтением
+      бумажной книги.</li>
+      <li><b>Chellappa et al., 2013</b> — сравнение воздействия света 460 нм и 660 нм:
+      коротковолновый (синий) свет сильнее подавлял мелатонин и сильнее влиял на
+      субъективную сонливость.</li>
+      <li><b>Wahl et al., 2019</b> — обзор, подтверждающий, что коротковолновый
+      свет перед сном подавляет мелатонин и ухудшает качество сна, а фильтрация
+      синего спектра частично смягчает эффект.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mode">
+  <h2 class="no-bulb">Инструкция: как включить безопасный режим экрана</h2>
+  <div class="card">
+    <p>«Безопасный режим» — это встроенные системы, которые с наступлением темноты
+    убирают из свечения экрана большую часть синего спектра, сдвигая картинку
+    в тёплые тона. Ниже — пошаговая инструкция для всех популярных платформ.</p>
+  </div>
+
+  <details open>
+    <summary>📱 Android</summary>
+    <div class="body">
+      <ul>
+        <li>Откройте <b>Настройки → Экран</b> (или «Настройки → Дисплей»).</li>
+        <li>Найдите пункт <b>«Ночной режим»</b> / <b>«Комфортный экран»</b> / <b>«Защита зрения»</b> — название зависит от производителя.</li>
+        <li>Включите переключатель и выберите <b>«По расписанию»</b>: режим будет сам включаться, например с 21:00 до 7:00, в зависимости от заката или по вашему графику.</li>
+        <li>Настройте <b>интенсивность тёплых тонов</b> — для начала средний уровень, потом подберите комфортный.</li>
+        <li>Быстрый способ: потяните шторку уведомлений и коснитесь значка «Ночной режим».</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>🍎 iPhone / iPad</summary>
+    <div class="body">
+      <ul>
+        <li>Откройте <b>Настройки → Экран и яркость → Night Shift</b>.</li>
+        <li>Выберите <b>«По расписанию»</b> и укажите интервал, например с 21:00 до 7:00, или вариант «От заката до рассвета».</li>
+        <li>Передвиньте ползунок <b>«Температура цвета»</b> в сторону «Теплее».</li>
+        <li>Быстрый доступ: <b>Пункт управления</b> → нажмите и удерживайте ползунок яркости → кнопка <b>Night Shift</b>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>💻 Windows 10 / 11</summary>
+    <div class="body">
+      <ul>
+        <li>Откройте <b>Пуск → Параметры → Система → Экран</b>.</li>
+        <li>Включите переключатель <b>«Ночной свет»</b>.</li>
+        <li>Нажмите «Настройки ночного света» и задайте расписание: «С заката до рассвета» или вручную (например 21:00–7:00).</li>
+        <li>Ползунком задайте <b>интенсивность цвета</b> — комфортное тёплое значение.</li>
+        <li>Быстрый способ: <kbd>Win</kbd> + <kbd>A</kbd> → плитка «Ночной свет».</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>🖥 macOS</summary>
+    <div class="body">
+      <ul>
+        <li>Откройте <b> → Системные настройки → Мониторы</b>.</li>
+        <li>В разделе <b>Night Shift</b> выберите расписание: «От заката до рассвета» или свой интервал.</li>
+        <li>Ползунок «Цветовая температура» сдвиньте в сторону «Теплее».</li>
+        <li>Быстрый доступ: <b>Центр управления</b> → значок яркости дисплея → Night Shift.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>🌐 Браузер (все платформы)</summary>
+    <div class="body">
+      <ul>
+        <li>В Chrome: Настройки → <b>Оформление</b> → включите тёмную тему (тёмная тема дополнительно снижает общую яркость свечения).</li>
+        <li>Дополнительно можно установить расширение типа Night Mode / Night Eye, которое делает тёплыми страницы сайтов.</li>
+        <li>Включите тёмную тему и в самой операционной системе — это снизит общую световую нагрузку.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="toggle-wrap">
+    <button id="nightBtn" onclick="document.body.classList.toggle('night');
+      this.textContent = document.body.classList.contains('night')
+        ? 'Вернуть обычные цвета сайта' : 'Попробовать тёплый режим прямо здесь';">
+      Попробовать тёплый режим прямо здесь
+    </button>
+    <p style="color:var(--muted);font-size:.9em;">Так экран выглядит, когда синий спектр частично убран.</p>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>Световой гигиенизм: главные правила</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><p><b>Правило 2–3 часов.</b> За 2–3 часа до сна снизьте яркость экранов и включите ночной режим.</p></div>
+    <div class="card"><span class="num">2</span><p><b>Тёплый свет вечером.</b> Дома используйте лампы тёплого белого света (2700–3000 К), лучше с приглушённым светом.</p></div>
+    <div class="card"><span class="num">3</span><p><b>Утро — яркий свет.</b> После пробуждения получайте яркий дневной свет: он укрепляет циркадный ритм и «закрепляет» вечернюю выработку мелатонина.</p></div>
+    <div class="card"><span class="num">4</span><p><b>Спальня без экранов.</b> За час до сна отложите телефон; если читаете — используйте ридер в тёплом режиме или бумажную книгу.</p></div>
+    <div class="card"><span class="num">5</span><p><b>Ночной режим — не панацея.</b> Фильтрация синего спектра помогает, но яркость и сам факт активности перед сном тоже важны.</p></div>
+    <div class="card"><span class="num">6</span><p><b>Регулярность.</b> Ложитесь и вставайте в одно и то же время, включая выходные, — стабильный ритм важнее любых настроек.</p></div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Источники</h2>
+  <div class="card">
+    <ul>
+      <li>Chang A.-M., Aeschbach D., Duffy J. F., Czeisler C. A. Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. <i>PNAS</i>, 2015.</li>
+      <li>Chellappa S. L. et al. Non-visual effects of light on melatonin, alertness and cognitive performance: can blue-enriched light keep us alert? <i>PLoS ONE</i>, 2013.</li>
+      <li>Wahl S., Engelhardt M., Schaupp P., Lappe C., Ivanov I. V. The inner clock — Blue light sets the human rhythm. <i>Journal of Biophotonics</i>, 2019.</li>
+      <li>Grandner M. A. Sleep, health, and society. <i>Sleep Medicine Clinics</i>, 2022 (обзорные данные о связи сна и здоровья).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Проект «Влияние синего спектра экранов на циркадные ритмы» · 2026</p>
+  <p>Материал носит информационный характер и не является медицинской консультацией.</p>
+</footer>
+
+</body>
+</html>
